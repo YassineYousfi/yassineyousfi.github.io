@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>A country of geniuses outside the data center</title>
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <style>
+    .content video {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 80vh;
+      margin: 1rem auto;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/index.html">Posts and Projects</a>
+    <nav class="site-nav">
+      <a href="/teaching/">Teaching</a>
+      <a href="/publications/">Publications</a>
+    </nav>
+  </header>
+
+  <main class="content">
+    <h1>A country of geniuses outside the data center</h1>
+    <p>
+      It amuses me to see (relatively) new companies and research labs rediscovering ideas that have been around in machine learning
+      for a few years. Sometimes they give those ideas new names, sometimes not. There is nothing wrong with that. In fact, I think it is a good thing.
+      Finding solutions to the same problems in different applications (a.k.a. embodiments) confirms that the problems are real
+      and worth solving.
+    </p>
+    <p>
+      Many old-timers in autonomous driving have dreamed of designing systems that transfer to general autonomy.
+      Remember Karpathy's "<a href="https://youtu.be/oBklltKXtDE?si=iYvRzSqHIX-Oz43q">Operation Vacation</a>?"
+      What if he called it "Recursive Self-Improvement" for self-driving cars?
+    </p>
+    <p>
+      We said that cars were just a special case of robots. End-to-end learning, world models, and reinforcement learning were supposed to be the solution.
+      We cheered when cars stopped at traffic lights and stayed in their lanes, using algorithms that knew nothing about traffic lights or lanes.
+      It took time, but we are finally seeing some success.
+    </p>
+    <p>
+      Pop quiz 1: How many linguists work at LLM companies?
+    </p>
+    <p>
+      Pop quiz 2: Why do LLMs need reinforcement learning at all? Why can't they just learn from the data? Isn't intelligence just compression?
+      The answer draws lots of parallels with robotics and autonomy.
+    </p>
+    <p>
+      I first started working on <a href="https://github.com/commaai/commavq">world models for driving</a> in 2023, then showed the approach transferred to
+      <a href="https://blog.comma.ai/a-drive-in-the-office/">indoor navigation with the comma body</a>.
+      Jiangran Lyu and colleagues appear to have coined the term "World Action Model" for robotics in their
+      <a href="https://arxiv.org/abs/2503.16806v1">March 2025 DyWA paper</a>.
+      NVIDIA helped popularize the term with its <a href="https://arxiv.org/abs/2602.15922">February 2026 DreamZero paper</a>.
+    </p>
+    <p>
+      We often say, half-jokingly, that the best self-driving car is a robot that sits in the car and drives it. Let's call this the "small-brain self-driving car."
+      Are there other small-brain methods for solving the intermediate problems we are facing? Certainly. And it's an exciting time to find out what they are.
+    </p>
+    <p>
+      More exciting still, which big-brain solutions have become small-brain ones? Obviously, they are "methods that continue to scale with increased computation."
+      Or maybe "methods that continue to scale with methods that continue to scale with increased computation…"
+      What's the best world model? What's the best robot policy? What's the best robot embodiment?
+    </p>
+    <p>
+      If AGI is solved, where is all this new intelligence? If self-driving is solved, where are all the self-driving cars? If robotics is solved, where are all the robots?
+    </p>
+    <p>
+      Anyway, here is a video of Astra 6.2 playing "Jingle Bells" on a MIDI controller. Vivek and I made it using the I2RT YAM arms in Keerthana's home lab.
+    </p>
+    <video src="/assets/vid/astra_piano_jingle_bells.mp4" width="1080" height="1920"
+           controls playsinline preload="metadata" aria-label="Astra 6.2 playing Jingle Bells on a MIDI controller">
+      <a href="/assets/vid/astra_piano_jingle_bells.mp4">Open the Jingle Bells video (MP4)</a>
+    </video>
+    <p>
+      Happy holidays.
+    </p>
+  </main>
+  <script src="/assets/js/github-repo.js"></script>
+</body>
+</html>
