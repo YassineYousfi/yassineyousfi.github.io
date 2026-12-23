@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>It takes one neuron to ride a bicycle</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/bike.css" />
+  <script defer src="../assets/js/bike.js"></script>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="It takes one neuron to ride a bicycle" />
+  <meta property="og:url" content="https://yassineyousfi.github.io/pages/one_neuron_bicycle.html" />
+  <meta property="og:image" content="https://yassineyousfi.github.io/assets/og/pages/one_neuron_bicycle.png?v=108c99395c4c" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="It takes one neuron to ride a bicycle" />
+  <meta name="twitter:image" content="https://yassineyousfi.github.io/assets/og/pages/one_neuron_bicycle.png?v=108c99395c4c" />
+</head>
+
+<body>
+  <header class="site-header">
+    <a class="site-title" href="/index.html">Posts and Projects</a>
+    <nav class="site-nav">
+      <a href="/teaching/">Teaching</a>
+      <a href="/publications/">Publications</a>
+    </nav>
+  </header>
+
+  <main class="content">
+    <h1>It takes one neuron to ride a bicycle</h1>
+    <p>
+      The title of Matthew Cook’s
+      <a href="https://paradise.caltech.edu/~cook/papers/TwoNeurons.pdf">It Takes Two Neurons to Ride a Bicycle</a>
+      comes with a footnote.
+    </p>
+    <blockquote>
+      “Actually, the title of this paper is unproven. We have not ruled out the possibility that
+      a single neuron could ride a bicycle.”
+    </blockquote>
+    <p>In fact, it can. Here’s the entire steering controller.</p>
+    <p class="equation" role="math" aria-label="Handlebar torque equals maximum torque times tanh of c1 times sine of heading error plus c2 times lean plus c3 times lean rate">
+      <i>τ</i><sub>h</sub> = <i>τ</i><sub>max</sub> tanh(<i>c</i><sub>1</sub> sin(<i>θ</i><sub>d</sub> − <i>θ</i>) + <i>c</i><sub>2</sub><i>γ</i> + <i>c</i><sub>3</sub><i>γ̇</i>)
+    </p>
+
+    <section id="bicycle" aria-label="Interactive bicycle simulation">
+      <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+        <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="17.5" r="2.5"/><circle cx="19" cy="6.5" r="2.5"/><path d="M7.5 17.5H18a2.75 2.75 0 0 0 0-5.5H6a2.75 2.75 0 0 1 0-5.5h10.5"/></symbol>
+        <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h4l1.5-2.7h7L17 7h4a1 1 0 0 1 1 1v10a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 18V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="12.7" r="3.7"/></symbol>
+        <symbol id="i-adjust" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3.5 9a8.6 8.6 0 1 1 .45 7M3.5 3.5V9H9"/></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.5 5a1 1 0 0 1 1-1H9a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1zm8.5 0a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H15a1 1 0 0 1-1-1z"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M6.5 5.3a1 1 0 0 1 1.6-.9l11 6.7q1 .9 0 1.8l-11 6.7a1 1 0 0 1-1.6-.9z"/></symbol>
+        <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7.7 13.4V6a1.6 1.6 0 0 1 3.2 0v5m0-5V4a1.6 1.6 0 0 1 3.2 0v7m0-5.2a1.6 1.6 0 0 1 3.2 0v6m0-3.4a1.6 1.6 0 0 1 3.2 0V15a6.7 6.7 0 0 1-6.7 6.7h-1.4c-2.7 0-4-1.2-5.6-3.5l-3.7-5.4c-1.2-1.8 1.1-3.6 2.7-1.8l1.9 2.4Z"/></symbol>
+        <symbol id="i-pencil" viewBox="0 0 24 24"><path d="m3 21 5-1.2L21 6.9c1.5-1.6-2.6-5.6-4.1-4.1L4 15.8 3 21ZM14 6l4 4"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+      </svg>
+
+      <div class="scene">
+        <canvas id="world" tabindex="0" aria-label="Bicycle in 3D. Drag to orbit, double-click to reset the camera."></canvas>
+        <canvas id="map" hidden aria-label="Overhead plot of the route and the bicycle’s path"></canvas>
+        <nav aria-label="Simulation settings">
+          <details name="menu">
+            <summary class="surface" title="Choose a route"><svg><use href="#i-route"/></svg><span id="route-name">Circle</span><svg class="arrow"><use href="#i-arrow"/></svg></summary>
+            <div class="surface pop" id="routes">
+              <button id="draw"><svg><use href="#i-pencil"/></svg>Draw route</button>
+            </div>
+          </details>
+          <details name="menu">
+            <summary class="surface" title="Change camera view"><svg><use href="#i-camera"/></svg><span id="camera-name">Follow</span><svg class="arrow"><use href="#i-arrow"/></svg></summary>
+            <div class="surface pop" id="cameras">
+              <button data-view="follow">Follow</button>
+              <button data-view="chase">Chase</button>
+              <button data-view="top">Overhead</button>
+              <button data-view="map">Route map</button>
+            </div>
+          </details>
+          <details name="menu">
+            <summary class="surface" title="Controller settings" aria-label="Controller settings"><svg><use href="#i-adjust"/></svg></summary>
+            <section class="surface pop" id="settings">
+              <label class="toggle"><input type="checkbox" id="enabled" checked> Enable controller</label>
+              <div id="weights">
+                <label>c₁ · Heading error <output for="c1"></output><input id="c1" type="range" min="-0.15" max="0.05" step="0.0001"></label>
+                <label>c₂ · Lean angle <output for="c2"></output><input id="c2" type="range" min="-0.25" max="0.05" step="0.0001"></label>
+                <label>c₃ · Lean rate <output for="c3"></output><input id="c3" type="range" min="-0.2" max="0.05" step="0.0001"></label>
+                <button id="defaults"><svg><use href="#i-restart"/></svg>Restore weights</button>
+              </div>
+              <p id="disabled-note" hidden>The neuron is off. No torque is applied to the handlebars.</p>
+            </section>
+          </details>
+        </nav>
+        <div id="result" class="surface" role="status" hidden><strong></strong><button id="again">Restart</button></div>
+      </div>
+      <p id="fallback" hidden>3D needs WebGL 2. Showing the live route map.</p>
+      <section id="controls" aria-label="Ride controls">
+        <button id="play" aria-label="Pause" title="Pause (Space)"><svg><use href="#i-pause"/></svg></button>
+        <button id="restart" aria-label="Restart" title="Restart (R)"><svg><use href="#i-restart"/></svg></button>
+        <label class="speed">Speed<output for="speed">3.5 m/s</output><input type="range" id="speed" min="2.5" max="4.5" step="0.1" value="3.5"></label>
+        <button id="nudge" title="Push sideways (left or right arrow)"><svg><use href="#i-hand"/></svg>Nudge</button>
+      </section>
+      <div id="signals" aria-live="off">
+        <div>Heading error<canvas></canvas><output></output></div>
+        <div>Lean angle<canvas></canvas><output></output></div>
+        <div>Lean rate<canvas></canvas><output></output></div>
+        <div>Steer torque<canvas></canvas><output></output></div>
+      </div>
+      <dialog id="editor">
+        <form method="dialog"><button class="close" aria-label="Close"><svg><use href="#i-close"/></svg></button></form>
+        <h2>Draw a route</h2>
+        <p>Tap to place waypoints in order. Each grid square is 10 m. Give the bike room to turn.</p>
+        <canvas id="drawing" width="1200" height="720" aria-label="Place waypoints on this grid"></canvas>
+        <footer><button id="undo">Undo</button><button id="clear">Clear</button><button id="ride-path" disabled>Ride route</button></footer>
+      </dialog>
+    </section>
+    <noscript>Enable JavaScript to run the bicycle simulation.</noscript>
+
+    <p>
+      I posted this in June 2026, and finally got time to make a nice preview with GPT 6.3 Astra. Try moving the camera around and hit <b>Nudge</b>.
+    </p>
+    <blockquote class="twitter-tweet" align="center" data-dnt="true">
+      <a href="https://x.com/yassineyousfi_/status/2063419809984049354">Original tweet</a>
+    </blockquote>
+    <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+  </main>
+  <script src="../assets/js/github-repo.js"></script>
+</body>
+</html>

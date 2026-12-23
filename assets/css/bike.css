@@ -1,0 +1,182 @@
+.equation {
+  text-align: center;
+  font-size: clamp(1rem, 5vw, 1.3rem);
+  white-space: nowrap;
+}
+.equation sub { font-size: 0.7em; }
+
+#bicycle {
+  --accent: #ef501b;
+  margin: 1rem 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  accent-color: var(--accent);
+}
+#bicycle [hidden], #bicycle .icons { display: none; }
+#bicycle svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+#bicycle button, #bicycle summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  user-select: none;
+}
+#bicycle button:disabled { opacity: 0.45; cursor: default; }
+#bicycle :focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+#bicycle .scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 300px;
+  background: #b6e1fc;
+}
+#world, #map { width: 100%; height: 100%; display: block; }
+#world { cursor: grab; touch-action: pan-y pinch-zoom; }
+#world:active { cursor: grabbing; }
+#bicycle nav {
+  display: flex;
+  gap: 7px;
+  position: absolute;
+  inset: 12px 12px auto;
+  z-index: 1;
+}
+#bicycle details:last-child { margin-left: auto; }
+#bicycle .surface {
+  background: rgb(255 255 255 / 95%);
+  box-shadow: 0 1px 5px #102b4224;
+  border-radius: 7px;
+}
+#bicycle summary.surface {
+  list-style: none;
+  height: 34px;
+  min-width: 35px;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+#bicycle summary::-webkit-details-marker { display: none; }
+#bicycle svg.arrow { width: 14px; height: 14px; stroke-width: 2.2; }
+#bicycle details[open] .arrow { transform: rotate(180deg); }
+#bicycle .pop {
+  position: absolute;
+  top: 41px;
+  width: 156px;
+  padding: 5px;
+  background: var(--bg);
+}
+#bicycle .pop > button {
+  width: 100%;
+  padding: 8px 10px;
+  justify-content: space-between;
+}
+#bicycle .pop > button[aria-pressed=true] { background: #fff0e9; color: #ab3307; }
+#bicycle #draw { justify-content: start; }
+#routes { left: 0; }
+#cameras { left: min(32%, 118px); }
+#bicycle #settings { right: 0; width: min(270px, 100%); padding: 12px 16px; }
+#bicycle label { display: flex; align-items: center; flex-wrap: wrap; }
+#bicycle .toggle { gap: 6px; font-weight: bold; cursor: pointer; }
+#bicycle .toggle input { margin: 0; width: 16px; height: 16px; }
+#weights label { margin: 8px 0; }
+#weights output, #controls output { margin-left: auto; color: var(--muted); }
+#bicycle #defaults { color: var(--link); }
+#defaults svg { width: 15px; }
+#disabled-note { margin: 0.6rem 0 0; }
+#bicycle input[type=range] {
+  cursor: pointer;
+  background: linear-gradient(to right, var(--accent) var(--value), #d3dce3 var(--value)) center / 100% 4px no-repeat;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  padding: 0;
+  margin: 0;
+}
+#bicycle input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+#bicycle input[type=range]::-moz-range-thumb { background: var(--accent); border: 0; }
+
+#controls { display: flex; align-items: center; gap: 12px; padding: 10px 16px; }
+#controls button { min-width: 34px; height: 35px; }
+#controls #play { width: 35px; flex: none; background: var(--accent); color: white; border-radius: 50%; }
+#play svg { width: 21px; height: 21px; }
+#controls .speed { flex: 1; min-width: 0; padding: 0 22px; border-inline: 1px solid var(--border); }
+#controls #nudge { padding: 0 8px; }
+#signals {
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 10px 0;
+}
+#signals div { display: flex; flex-direction: column; align-items: center; font-size: 0.9rem; color: var(--muted); }
+#signals div + div { border-left: 1px solid var(--border); }
+#signals output { color: var(--fg); font-size: 1rem; font-variant-numeric: tabular-nums; }
+#signals canvas { display: block; width: 78%; height: 26px; margin: 2px 0; }
+#result {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  white-space: nowrap;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 8px 7px 16px;
+}
+#bicycle #again, #bicycle #ride-path { background: var(--accent); color: white; padding: 7px 12px; }
+#fallback { color: var(--muted); text-align: center; font-size: 0.9rem; margin: 0.5rem 0; }
+#editor {
+  width: min(650px, 94vw);
+  padding: 1.25rem;
+  background: var(--bg);
+  color: var(--fg);
+  border: none;
+  border-radius: 8px;
+}
+#editor::backdrop { background: #10233563; }
+#editor h2 { margin: 0; }
+#editor .close { position: absolute; right: 1rem; top: 1rem; padding: 6px; }
+#drawing { display: block; width: 100%; cursor: crosshair; border: 1px solid var(--border); touch-action: none; }
+#editor footer { display: flex; gap: 8px; margin-top: 12px; }
+#editor footer button { padding: 6px; }
+#ride-path { margin-left: auto; }
+@media (hover: hover) {
+  #bicycle button:not(:disabled):hover { background: var(--codebg); }
+  #bicycle summary.surface:hover { background: white; }
+  #controls #play:hover, #bicycle #again:hover, #bicycle #ride-path:hover { background: #cd390c; }
+}
+@media (max-width: 480px) {
+  #bicycle { font-size: 0.94rem; }
+  #bicycle nav { inset: 8px 8px auto; gap: 5px; }
+  #bicycle summary.surface { gap: 5px; padding: 0 8px; }
+  #controls { gap: 5px; padding: 9px; }
+  #controls .speed { padding: 0 10px; }
+  #controls #nudge { padding: 0 5px; }
+  #signals div { font-size: 0.79rem; }
+  #signals output { font-size: 0.9rem; }
+}
+@media (max-width: 395px) {
+  #bicycle summary:has(span) svg:first-child, #nudge svg { display: none; }
+  #signals div { font-size: 0.73rem; }
+  #signals output { font-size: 0.83rem; }
+}

@@ -3,13 +3,17 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build:bike": "node scripts/bike/build.js",
+    "test:bike": "node --test scripts/bike/ride.test.js",
     "og": "node scripts/generate-og.mjs"
   },
   "engines": {
     "node": ">=20"
   },
   "devDependencies": {
+    "esbuild": "0.28.2",
     "og-images-generator": "0.6.2",
-    "parse5": "7.3.0"
+    "parse5": "7.3.0",
+    "three": "0.188.0"
   }
 }
